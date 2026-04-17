@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phase1-agentic-ai-practice"
+version = "0.1.0"
+description = "Minimal practice package for phase 1 agentic AI study"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.3,<0.4",
+    "langchain-anthropic>=0.3,<0.4",
+    "langchain-openai>=0.3,<0.4",
+    "langgraph>=0.3,<0.4",
+    "ipython>=8,<9",
+    "truststore>=0.10,<0.11",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

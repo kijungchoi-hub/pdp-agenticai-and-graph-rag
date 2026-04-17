@@ -1,73 +1,93 @@
-# Agentic AI Platform 학습 계획서
+# Agentic AI & GraphRAG 학습 로드맵
 
-Agentic AI Platform, GraphRAG, Ontology 기반 지식 시스템을 8주 내에 학습하고 PoC까지 연결하기 위한 상위 계획서입니다.
+이 문서는 저장소 전체를 `학습소스 -> 계획 -> 학습(실습포함)` 순서로 따라갈 수 있도록 정리한 상위 로드맵입니다.
+실행 방식은 기존의 `data / plan / study` 구조를 유지하면서 `질문 정의 -> 짧은 조사 -> 학습/실습 -> 회고` 반복을 기본으로 합니다.
 
-상세 학습 내용은 Phase별 문서로 분리했습니다.
+## 최종 목표
 
-## 목표
-
-- Agentic AI의 핵심 개념과 아키텍처를 설명할 수 있다.
+- Agentic AI의 핵심 구조와 패턴을 설명할 수 있다.
 - Vector RAG와 GraphRAG의 차이와 적용 기준을 설명할 수 있다.
-- Ontology와 Knowledge Graph를 직접 설계하고 매핑 규칙을 정의할 수 있다.
-- Multi-Agent 기반 Retrieval/Planning 흐름을 구현할 수 있다.
-- 최소 기능의 End-to-End PoC를 완성할 수 있다.
+- Ontology와 Knowledge Graph를 설계하고 Retrieval 품질 개선에 연결할 수 있다.
+- Planner, Router, Retriever, Answer Generator를 포함한 PoC를 구현할 수 있다.
+
+## 4단계 흐름
+
+| 단계 | 질문 | 주 사용 문서 | 결과물 |
+| --- | --- | --- | --- |
+| 학습소스 | 무엇을 읽어야 하는가 | `data/*-sources.md` | 참고문헌, 읽기 목록 |
+| 계획 | 무엇을 어떤 순서로 학습할 것인가 | `plan/phase-*.md` | 주차별 계획, 체크리스트 |
+| 학습(실습포함) | 무엇을 이해하고 어떻게 검증할 것인가 | `study` 내 설계 문서와 practice/PoC 문서 | 개념 문서, 설계 문서, 평가 결과 |
+
+## 추천 진행 순서
+
+### 1. 학습소스
+
+각 Phase의 참고 문서를 먼저 훑으며 범위를 잡습니다.
+
+- [Phase 1 소스](../data/phase-1-agentic-ai-sources.md)
+- [Phase 2 소스](../data/phase-2-rag-graphrag-sources.md)
+- [Phase 3 소스](../data/phase-3-ontology-kg-sources.md)
+- [Phase 4 소스](../data/phase-4-multi-agent-poc-sources.md)
+
+### 2. 계획
+
+Phase 계획서를 순서대로 읽고, 각 주차의 완료 기준을 체크합니다.
+
+| Phase | 기간 | 초점 | 계획 문서 |
+| --- | --- | --- | --- |
+| Phase 1 | 1~2주 | Agentic AI 개념, Planner/Executor, 단일 Agent | [phase-1-agentic-ai.md](./phase-1-agentic-ai.md) |
+| Phase 2 | 3~4주 | Vector RAG, GraphRAG, Hybrid Retrieval | [phase-2-rag-graphrag.md](./phase-2-rag-graphrag.md) |
+| Phase 3 | 5~6주 | Ontology, Entity Mapping, Knowledge Graph 정교화 | [phase-3-ontology-kg.md](./phase-3-ontology-kg.md) |
+| Phase 4 | 7~8주 | Multi-Agent Orchestration, Router, End-to-End PoC | [phase-4-multi-agent-poc.md](./phase-4-multi-agent-poc.md) |
+
+### 3. 학습(설계 포함)
+
+학습 내용이 문서형 설계 산출물로 바뀌는 핵심 지점입니다.
+
+| 설계 영역 | 우선 문서 |
+| --- | --- |
+| Agent 구조 | [agent-architecture.md](../study/phase-1-agentic-ai/agent-architecture.md) |
+| Agent 패턴 비교 | [agent-pattern-comparison.md](../study/phase-1-agentic-ai/agent-pattern-comparison.md) |
+| Graph 스키마 | [knowledge-graph-schema.md](../study/phase-2-rag-graphrag/knowledge-graph-schema.md) |
+| Ontology 정의 | [ontology-definition.md](../study/phase-3-ontology-kg/ontology-definition.md) |
+| Entity Mapping | [entity-mapping-rules.md](../study/phase-3-ontology-kg/entity-mapping-rules.md) |
+| Multi-Agent Workflow | [multi-agent-workflow.md](../study/phase-4-multi-agent-poc/multi-agent-workflow.md) |
+| Retrieval Routing | [retrieval-router-rules.md](../study/phase-4-multi-agent-poc/retrieval-router-rules.md) |
+
+### 4. 학습(실습 포함)
+
+실습은 아래처럼 작은 단위에서 통합으로 진행합니다.
+
+1. [Phase 1 practice](../study/phase-1-agentic-ai/practice/README.md)로 단일 Agent를 실행합니다.
+2. Phase 2 문서 기준으로 Vector RAG baseline과 GraphRAG 예제를 만듭니다.
+3. Phase 3 규칙으로 엔터티와 그래프 의미 체계를 정리합니다.
+4. Phase 4 문서 기준으로 Multi-Agent PoC와 KPI 검증을 마무리합니다.
+
+## 학습 효율을 높이는 운영 방식
+
+| 단계 | 폴더 | 해야 할 일 |
+| --- | --- | --- |
+| 질문 정의 | `plan` | 답해야 할 질문과 완료 기준 작성 |
+| 학습소스 확인 | `data` | 자료 3~5개만 읽고 요약 |
+| 학습 정리 | `study` | 개념 정리와 비교표 작성 |
+| 설계 | `study` | 구조와 규칙 설계 |
+| 실습 | `study` | 1시간 이내 최소 예제 구현 |
+| 회고 | `study` | 실패 사례와 다음 질문 기록 |
+
+질문 중심 상세 계획은 [question-driven-study-plan.md](./question-driven-study-plan.md)에서 이어집니다.
+
+## 단계별 산출물
+
+| 단계 | 대표 산출물 |
+| --- | --- |
+| 학습소스 | 논문 요약, 공식 문서 링크, 참고 자료 목록 |
+| 계획 | 주차별 계획, 핵심 질문, 완료 기준 |
+| 학습(실습포함) | Agent 구조도, Graph Schema, CLI 프로토타입, 데모 시나리오, KPI 리포트 |
 
 ## Definition of Done
 
-- Agent 역할, 상태, 도구 호출 흐름을 다이어그램으로 설명할 수 있다.
-- 질의 유형에 따라 Vector RAG, GraphRAG, Hybrid 전략을 선택하는 기준을 제시할 수 있다.
-- 도메인 온톨로지 초안, 엔터티 매핑 규칙, 그래프 스키마를 작성할 수 있다.
-- Planner, Retrieval Router, Answer Generator를 포함한 PoC를 구현할 수 있다.
-- 성능, 정확도, 운영 리스크를 포함한 검증 결과를 정리할 수 있다.
-
-## 전체 로드맵
-
-| Phase | 기간 | 주제 | 상세 문서 | 학습 소스 |
-| --- | --- | --- | --- | --- |
-| Phase 1 | 1~2주 | Agentic AI 개념 및 기초 구현 | [phase-1-agentic-ai.md](./phase-1-agentic-ai.md) | [phase-1-agentic-ai-sources.md](../data/phase-1-agentic-ai-sources.md) |
-| Phase 2 | 3~4주 | Vector RAG와 GraphRAG 설계/구현 | [phase-2-rag-graphrag.md](./phase-2-rag-graphrag.md) | [phase-2-rag-graphrag-sources.md](../data/phase-2-rag-graphrag-sources.md) |
-| Phase 3 | 5~6주 | Ontology와 Knowledge Graph 정교화 | [phase-3-ontology-kg.md](./phase-3-ontology-kg.md) | [phase-3-ontology-kg-sources.md](../data/phase-3-ontology-kg-sources.md) |
-| Phase 4 | 7~8주 | Multi-Agent Orchestration 및 PoC 통합 | [phase-4-multi-agent-poc.md](./phase-4-multi-agent-poc.md) | [phase-4-multi-agent-poc-sources.md](../data/phase-4-multi-agent-poc-sources.md) |
-
-## Phase별 핵심 산출물
-
-- Phase 1: Agent 구조 다이어그램, 단일 Agent 프로토타입, Task Decomposition 예제
-- Phase 2: 문서 전처리 파이프라인, Vector Index, GraphRAG 질의 흐름, 평가 케이스
-- Phase 3: Ontology 정의서, Graph Schema, Entity Mapping Rule, 용어 정규화 정책
-- Phase 4: Planner/Router 기반 Multi-Agent Workflow, End-to-End PoC, KPI 측정 결과
-
-## 최종 PoC 구성
-
-| 영역 | 구성 |
-| --- | --- |
-| UI | 간단한 Chat UI 또는 CLI |
-| Agent | Intent Analyzer, Planner, Retrieval Router, Answer Generator |
-| RAG | Vector Retriever + Graph Retriever |
-| Ontology | 최소 도메인 개념 모델 |
-| Storage | Vector DB + Graph DB |
-| Evaluation | 정답셋 기반 품질 검증 |
-
-## KPI 초안
-
-| 항목 | 목표 |
-| --- | --- |
-| Retrieval 정확도 | 80% 이상 |
-| Graph 질의 성공률 | 90% 이상 |
-| 응답 시간 | 5초 이내 |
-| PoC 완성도 | End-to-End 동작 |
-
-## 리스크와 대응
-
-| 리스크 | 대응 |
-| --- | --- |
-| Graph 모델링 난이도 | 작은 도메인으로 시작하고 점진 확장 |
-| Ontology 과설계 | Class/Relation 최소 집합부터 정의 |
-| Agent 복잡도 증가 | 역할 단위 분리와 상태 명세 우선 |
-| 성능 저하 | Hybrid Retrieval과 캐시 전략 병행 |
-
-## 권장 진행 방식
-
-1. 각 Phase 문서를 순서대로 수행한다.
-2. 매주 말에 산출물과 체크리스트를 기준으로 학습 완료 여부를 점검한다.
-3. Phase별 학습 소스 문서에서 공식 문서와 논문을 병행해서 읽는다.
-4. Phase 4 종료 시점에 PoC 데모, 문서, 평가 결과를 함께 정리한다.
+- Agentic AI와 일반 LLM 앱의 차이를 설명할 수 있다.
+- 질의 유형별로 Vector RAG, GraphRAG, Hybrid Retrieval 적용 기준을 제시할 수 있다.
+- 도메인 Ontology와 Entity Mapping 규칙을 문서화할 수 있다.
+- Planner, Router, Retriever, Answer Generator가 연결된 PoC를 실행할 수 있다.
+- 데모 시나리오, 체크리스트, KPI 결과를 함께 제시할 수 있다.

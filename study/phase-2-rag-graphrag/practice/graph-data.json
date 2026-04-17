@@ -1,0 +1,112 @@
+{
+  "edges": [
+    {
+      "source": "Phase 1 Agentic AI",
+      "relation": "PRODUCES",
+      "target": "Agent Architecture",
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md"
+    },
+    {
+      "source": "Phase 1 Agentic AI",
+      "relation": "PRODUCES",
+      "target": "Task Decomposition Examples",
+      "source_path": "study/phase-1-agentic-ai/task-decomposition-examples.md"
+    },
+    {
+      "source": "Agent Architecture",
+      "relation": "USES",
+      "target": "Tool Calling",
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md"
+    },
+    {
+      "source": "Tool Calling",
+      "relation": "EXTENDS_TO",
+      "target": "Vector Retriever",
+      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md"
+    },
+    {
+      "source": "Tool Calling",
+      "relation": "EXTENDS_TO",
+      "target": "Graph Retriever",
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+    },
+    {
+      "source": "Vector Retriever",
+      "relation": "SUPPORTS",
+      "target": "Hybrid Retriever",
+      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md"
+    },
+    {
+      "source": "Graph Retriever",
+      "relation": "SUPPORTS",
+      "target": "Hybrid Retriever",
+      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md"
+    },
+    {
+      "source": "Hybrid Retriever",
+      "relation": "FEEDS",
+      "target": "Retrieval Router",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    },
+    {
+      "source": "Phase 4 Multi-Agent PoC",
+      "relation": "DEPENDS_ON",
+      "target": "Retrieval Router",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    },
+    {
+      "source": "Phase 4 Multi-Agent PoC",
+      "relation": "DEPENDS_ON",
+      "target": "Hybrid Retriever",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    },
+    {
+      "source": "Phase 4 Multi-Agent PoC",
+      "relation": "DEPENDS_ON",
+      "target": "Vector Retriever",
+      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md"
+    },
+    {
+      "source": "Phase 4 Multi-Agent PoC",
+      "relation": "DEPENDS_ON",
+      "target": "Graph Retriever",
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+    },
+    {
+      "source": "Ontology",
+      "relation": "IMPROVES",
+      "target": "Graph Retriever",
+      "source_path": "study/phase-3-ontology-kg/ontology-definition.md"
+    },
+    {
+      "source": "Entity Mapping",
+      "relation": "IMPROVES",
+      "target": "Knowledge Graph",
+      "source_path": "study/phase-3-ontology-kg/entity-mapping-rules.md"
+    },
+    {
+      "source": "Knowledge Graph",
+      "relation": "ENABLES",
+      "target": "Graph Retriever",
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+    },
+    {
+      "source": "Retrieval Router",
+      "relation": "SELECTS",
+      "target": "Vector Retriever",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    },
+    {
+      "source": "Retrieval Router",
+      "relation": "SELECTS",
+      "target": "Graph Retriever",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    },
+    {
+      "source": "Retrieval Router",
+      "relation": "SELECTS",
+      "target": "Hybrid Retriever",
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+    }
+  ]
+}
