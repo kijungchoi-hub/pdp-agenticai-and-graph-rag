@@ -1,112 +1,295 @@
 {
+  "schema_version": "2.0",
+  "nodes": [
+    {
+      "canonical_id": "phase-1-agentic-ai",
+      "name": "Phase 1 Agentic AI",
+      "class": "Phase",
+      "aliases": ["Phase 1", "Agentic AI phase"],
+      "source_path": "plan/phase-1-agentic-ai.md",
+      "phase": "phase-1-agentic-ai",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "phase-2-rag-graphrag",
+      "name": "Phase 2 RAG + GraphRAG",
+      "class": "Phase",
+      "aliases": ["Phase 2", "RAG GraphRAG phase"],
+      "source_path": "plan/phase-2-rag-graphrag.md",
+      "phase": "phase-2-rag-graphrag",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "phase-3-ontology-kg",
+      "name": "Phase 3 Ontology + Knowledge Graph",
+      "class": "Phase",
+      "aliases": ["Phase 3", "Ontology KG phase"],
+      "source_path": "plan/phase-3-ontology-kg.md",
+      "phase": "phase-3-ontology-kg",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "phase-4-multi-agent-poc",
+      "name": "Phase 4 Multi-Agent PoC",
+      "class": "Phase",
+      "aliases": ["Phase 4", "Multi-Agent PoC"],
+      "source_path": "plan/phase-4-multi-agent-poc.md",
+      "phase": "phase-4-multi-agent-poc",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "artifact-agent-architecture",
+      "name": "Agent Architecture",
+      "class": "Artifact",
+      "aliases": ["Agent 구조", "Agent architecture document"],
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md",
+      "phase": "phase-1-agentic-ai",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "artifact-task-decomposition-examples",
+      "name": "Task Decomposition Examples",
+      "class": "Artifact",
+      "aliases": ["Task decomposition", "작업 분해 예제"],
+      "source_path": "study/phase-1-agentic-ai/task-decomposition-examples.md",
+      "phase": "phase-1-agentic-ai",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "concept-tool-calling",
+      "name": "Tool Calling",
+      "class": "Concept",
+      "aliases": ["도구 호출", "function calling"],
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md",
+      "phase": "phase-1-agentic-ai",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "retriever-vector",
+      "name": "Vector Retriever",
+      "class": "Retriever",
+      "aliases": ["Vector RAG", "벡터 검색기"],
+      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md",
+      "phase": "phase-2-rag-graphrag",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "retriever-graph",
+      "name": "Graph Retriever",
+      "class": "Retriever",
+      "aliases": ["GraphRAG Retriever", "그래프 검색기"],
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md",
+      "phase": "phase-2-rag-graphrag",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "retriever-hybrid",
+      "name": "Hybrid Retriever",
+      "class": "Retriever",
+      "aliases": ["Hybrid RAG", "혼합 검색"],
+      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md",
+      "phase": "phase-2-rag-graphrag",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "component-retrieval-router",
+      "name": "Retrieval Router",
+      "class": "Component",
+      "aliases": ["검색 라우터", "Router"],
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "phase": "phase-4-multi-agent-poc",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "concept-ontology",
+      "name": "Ontology",
+      "class": "Concept",
+      "aliases": ["온톨로지", "semantic model"],
+      "source_path": "study/phase-3-ontology-kg/ontology-definition.md",
+      "phase": "phase-3-ontology-kg",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "concept-entity-mapping",
+      "name": "Entity Mapping",
+      "class": "Concept",
+      "aliases": ["엔터티 매핑", "entity resolution"],
+      "source_path": "study/phase-3-ontology-kg/entity-mapping-rules.md",
+      "phase": "phase-3-ontology-kg",
+      "status": "validated"
+    },
+    {
+      "canonical_id": "artifact-knowledge-graph",
+      "name": "Knowledge Graph",
+      "class": "Artifact",
+      "aliases": ["KG", "지식 그래프"],
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md",
+      "phase": "phase-2-rag-graphrag",
+      "status": "validated"
+    }
+  ],
   "edges": [
     {
+      "source_id": "phase-1-agentic-ai",
       "source": "Phase 1 Agentic AI",
       "relation": "PRODUCES",
+      "target_id": "artifact-agent-architecture",
       "target": "Agent Architecture",
-      "source_path": "study/phase-1-agentic-ai/agent-architecture.md"
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "phase-1-agentic-ai",
       "source": "Phase 1 Agentic AI",
       "relation": "PRODUCES",
+      "target_id": "artifact-task-decomposition-examples",
       "target": "Task Decomposition Examples",
-      "source_path": "study/phase-1-agentic-ai/task-decomposition-examples.md"
+      "source_path": "study/phase-1-agentic-ai/task-decomposition-examples.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "artifact-agent-architecture",
       "source": "Agent Architecture",
       "relation": "USES",
+      "target_id": "concept-tool-calling",
       "target": "Tool Calling",
-      "source_path": "study/phase-1-agentic-ai/agent-architecture.md"
+      "source_path": "study/phase-1-agentic-ai/agent-architecture.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "concept-tool-calling",
       "source": "Tool Calling",
       "relation": "EXTENDS_TO",
+      "target_id": "retriever-vector",
       "target": "Vector Retriever",
-      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md"
+      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "concept-tool-calling",
       "source": "Tool Calling",
       "relation": "EXTENDS_TO",
+      "target_id": "retriever-graph",
       "target": "Graph Retriever",
-      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "retriever-vector",
       "source": "Vector Retriever",
       "relation": "SUPPORTS",
+      "target_id": "retriever-hybrid",
       "target": "Hybrid Retriever",
-      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md"
+      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "retriever-graph",
       "source": "Graph Retriever",
       "relation": "SUPPORTS",
+      "target_id": "retriever-hybrid",
       "target": "Hybrid Retriever",
-      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md"
+      "source_path": "study/phase-2-rag-graphrag/retrieval-evaluation.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "retriever-hybrid",
       "source": "Hybrid Retriever",
       "relation": "FEEDS",
+      "target_id": "component-retrieval-router",
       "target": "Retrieval Router",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "phase-4-multi-agent-poc",
       "source": "Phase 4 Multi-Agent PoC",
       "relation": "DEPENDS_ON",
+      "target_id": "component-retrieval-router",
       "target": "Retrieval Router",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "phase-4-multi-agent-poc",
       "source": "Phase 4 Multi-Agent PoC",
       "relation": "DEPENDS_ON",
+      "target_id": "retriever-hybrid",
       "target": "Hybrid Retriever",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "phase-4-multi-agent-poc",
       "source": "Phase 4 Multi-Agent PoC",
       "relation": "DEPENDS_ON",
+      "target_id": "retriever-vector",
       "target": "Vector Retriever",
-      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md"
+      "source_path": "study/phase-2-rag-graphrag/vector-index-plan.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "phase-4-multi-agent-poc",
       "source": "Phase 4 Multi-Agent PoC",
       "relation": "DEPENDS_ON",
+      "target_id": "retriever-graph",
       "target": "Graph Retriever",
-      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "concept-ontology",
       "source": "Ontology",
       "relation": "IMPROVES",
+      "target_id": "retriever-graph",
       "target": "Graph Retriever",
-      "source_path": "study/phase-3-ontology-kg/ontology-definition.md"
+      "source_path": "study/phase-3-ontology-kg/ontology-definition.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "concept-entity-mapping",
       "source": "Entity Mapping",
       "relation": "IMPROVES",
+      "target_id": "artifact-knowledge-graph",
       "target": "Knowledge Graph",
-      "source_path": "study/phase-3-ontology-kg/entity-mapping-rules.md"
+      "source_path": "study/phase-3-ontology-kg/entity-mapping-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "artifact-knowledge-graph",
       "source": "Knowledge Graph",
       "relation": "ENABLES",
+      "target_id": "retriever-graph",
       "target": "Graph Retriever",
-      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md"
+      "source_path": "study/phase-2-rag-graphrag/knowledge-graph-schema.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "component-retrieval-router",
       "source": "Retrieval Router",
       "relation": "SELECTS",
+      "target_id": "retriever-vector",
       "target": "Vector Retriever",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "component-retrieval-router",
       "source": "Retrieval Router",
       "relation": "SELECTS",
+      "target_id": "retriever-graph",
       "target": "Graph Retriever",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     },
     {
+      "source_id": "component-retrieval-router",
       "source": "Retrieval Router",
       "relation": "SELECTS",
+      "target_id": "retriever-hybrid",
       "target": "Hybrid Retriever",
-      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md"
+      "source_path": "study/phase-4-multi-agent-poc/retrieval-router-rules.md",
+      "confidence": 1.0
     }
   ]
 }

@@ -1,0 +1,6 @@
+﻿id,query,expected_router,actual_router,router_hit,source_hit,expected_success,actual_success,success_hit,latency_ms,citation_count,failure
+q1_definition,Agent와 일반 LLM 앱의 차이는 무엇인가?,vector,vector,True,True,True,True,True,17.71,3,
+q2_dependency,Phase 4 PoC는 어떤 Retriever에 의존하는가?,graph,graph,True,True,True,True,True,1.17,9,
+q3_synthesis,GraphRAG 기반 PoC를 만들려면 무엇부터 해야 하는지 근거와 함께 설명해줘.,hybrid,hybrid,True,True,True,True,True,16.38,12,
+q4_comparison,Vector RAG와 GraphRAG는 어떤 질문에서 각각 유리한가?,vector,vector,True,True,True,True,True,14.7,3,
+q5_missing,없는 시스템 X와 Phase 9의 연결을 알려줘.,graph,graph,True,True,False,False,True,2.2,10,missing_evidence

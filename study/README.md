@@ -33,6 +33,7 @@
 
 - 단일 Agent 실습: [practice/README.md](./phase-1-agentic-ai/practice/README.md)
 - GraphRAG 질의 예제: [graphrag-query-examples.md](./phase-2-rag-graphrag/graphrag-query-examples.md)
+- End-to-End PoC CLI: [phase-4 practice](./phase-4-multi-agent-poc/practice/README.md)
 - 데모 시나리오: [demo-scenarios.md](./phase-4-multi-agent-poc/demo-scenarios.md)
 - PoC 체크리스트: [poc-checklist.md](./phase-4-multi-agent-poc/poc-checklist.md)
 - KPI 리포트: [kpi-report.md](./phase-4-multi-agent-poc/kpi-report.md)
@@ -52,3 +53,7 @@
 2. Phase 2에서 Vector RAG baseline과 GraphRAG 확장을 비교합니다.
 3. Phase 3에서 Ontology와 Entity Mapping으로 그래프 의미 체계를 정리합니다.
 4. Phase 4에서 Planner, Router, Retriever를 통합해 PoC를 완성합니다.
+
+## 최종 통합 요약
+
+- [Phase 1~4 Learning Summary](./phase-1-to-4-learning-summary.md)
